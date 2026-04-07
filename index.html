@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Assessoria Premium Mundo Leilão — Os maiores especialistas em leilões ao lado do seu investimento.">
+  <title>Assessoria Premium | Mundo Leilão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    :root {
+      --bg:          #070709;
+      --bg2:         #0c0c10;
+      --bg3:         #101014;
+      --card:        #111116;
+      --card2:       #17171d;
+      --gold:        #FFC215;
+      --gold-dim:    #C99A0D;
+      --gold-bright: #FFD454;
+      --gold-glow:   rgba(255,194,21,.10);
+      --gold-border: rgba(255,194,21,.18);
+      --text:        #F0EEE8;
+      --text2:       #9B9AA6;
+      --text3:       #5C5B67;
+      --border:      rgba(255,255,255,.06);
+      --font-d: 'Inter Tight', system-ui, sans-serif;
+      --font-b: 'Inter Tight', system-ui, sans-serif;
+      --font-n: 'Barlow Condensed', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-b);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+    /* ── LAYOUT ── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section   { padding: 96px 0; }
+    .section-sm{ padding: 72px 0; }
+    @media(max-width:767px){ .section{ padding:72px 0; } .section-sm{ padding:56px 0; } }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1{ transition-delay:.10s; }
+    .d2{ transition-delay:.20s; }
+    .d3{ transition-delay:.30s; }
+    .d4{ transition-delay:.40s; }
+    .d5{ transition-delay:.50s; }
+
+    /* ── HEADER ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 30px 0;
+      background: rgba(7,7,9,.35);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      transition: padding .3s, background .3s, border-color .3s, box-shadow .3s;
+    }
+    .header.scrolled {
+      padding: 18px 0;
+      background: rgba(7,7,9,.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom-color: rgba(255,194,21,.12);
+      box-shadow: 0 1px 32px rgba(0,0,0,.45);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { height: 40px; display: block; }
+    @media(max-width:639px){
+      .header-inner { justify-content: center; }
+      .logo { height: 36px; }
+    }
+
+    .btn-vip {
+      display: none;
+    }
+    @media(min-width:640px){
+      .btn-vip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 24px;
+        background: var(--gold);
+        color: #000;
+        font-family: var(--font-b);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        clip-path: polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+        transition: background .2s, transform .15s, box-shadow .25s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-vip::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -80%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(105deg, transparent 15%, rgba(255,255,255,.38) 50%, transparent 85%);
+        animation: beam 3.2s cubic-bezier(.4,0,.6,1) infinite;
+        pointer-events: none;
+      }
+      .btn-vip:hover {
+        background: var(--gold-bright);
+        transform: translateY(-1px);
+        box-shadow: 0 0 18px rgba(255,194,21,.5), 0 8px 28px rgba(255,194,21,.28);
+      }
+    }
+
+    /* ── SHARED BUTTON ── */
+    @keyframes beam {
+      0%   { left: -80%; }
+      100% { left: 130%; }
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 38px;
+      background: var(--gold);
+      color: #000;
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+      transition: background .2s, transform .18s, box-shadow .25s;
+      text-decoration: none;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 15%, rgba(255,255,255,.38) 50%, transparent 85%);
+      animation: beam 3.2s cubic-bezier(.4,0,.6,1) infinite;
+      pointer-events: none;
+    }
+    .btn-gold:hover {
+      background: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(255,194,21,.55), 0 14px 44px rgba(255,194,21,.30);
+    }
+    .btn-gold:active { transform: translateY(0); }
+    .arrow { display: inline-block; transition: transform .2s; }
+    .btn-gold:hover .arrow { transform: translateX(5px); }
+
+    /* ── SECTION LABELS ── */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .label.center { justify-content: center; }
+    .label.center::before { display: none; }
+
+    .section-title {
+      font-family: var(--font-d);
+      font-size: clamp(26px,4vw,44px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+    .section-body {
+      font-size: 16px;
+      color: var(--text2);
+      line-height: 1.78;
+      max-width: 600px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 96px;
+      background-image: url('bgs/bg-mobi-1-lp-assessoria otm.jpg');
+      background-size: cover;
+      background-position: center top;
+    }
+    @media(min-width:768px){
+      .hero {
+        background-image: url('bgs/bg-desk-1-lp-assessoria-80 otm.jpg');
+        align-items: center;
+        padding-top: 0;
+      }
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      /* Mobile: dark top para leitura, abre embaixo para mostrar a imagem */
+      background: linear-gradient(
+        to bottom,
+        rgba(7,7,9,.88) 0%,
+        rgba(7,7,9,.70) 30%,
+        rgba(7,7,9,.18) 62%,
+        rgba(7,7,9,.04) 100%
+      );
+    }
+    @media(min-width:768px){
+      .hero-overlay {
+        background: linear-gradient(
+          108deg,
+          rgba(7,7,9,.82) 0%,
+          rgba(7,7,9,.62) 38%,
+          rgba(7,7,9,.22) 65%,
+          rgba(7,7,9,.08) 100%
+        );
+      }
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 540px;
+    }
+    @media(max-width:767px){
+      .hero-content {
+        text-align: center;
+        max-width: 100%;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    @media(max-width:767px){
+      .hero-eyebrow { justify-content: center; width: 100%; }
+      .hero-eyebrow::before { display: none; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-d);
+      font-size: clamp(32px,4.6vw,56px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 22px;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(16px,2vw,19px);
+      color: rgba(240,238,232,.82);
+      margin-bottom: 40px;
+      max-width: 520px;
+      line-height: 1.68;
+      font-weight: 400;
+    }
+    @media(max-width:767px){
+      .hero-sub { margin-left: auto; margin-right: auto; margin-bottom: 20px; }
+    }
+
+    .hero-trust {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+    }
+    @media(max-width:767px){
+      .hero-trust { justify-content: center; }
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(240,238,232,.65);
+      font-weight: 500;
+    }
+    .trust-dot {
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .scroll-hint-text {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+    .scroll-line {
+      width: 1px; height: 38px;
+      background: linear-gradient(to bottom,rgba(255,194,21,.7),transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{ opacity:.4; transform:scaleY(1); } 50%{ opacity:1; transform:scaleY(1.08); } }
+    @media(max-width:767px){ .scroll-hint{ display:none; } }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 14px 0;
+      border-top: 1px solid rgba(0,0,0,.12);
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 48px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #000;
+      white-space: nowrap;
+    }
+    .ticker-sep {
+      width: 5px; height: 5px;
+      background: rgba(0,0,0,.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ticker-item strong {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    /* ── PARA QUEM É ── */
+    .para-quem {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pq-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .pq-header .section-title { max-width: 580px; margin: 0 auto 14px; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media(min-width:768px){ .cards-grid{ grid-template-columns:1fr 1fr; gap:28px; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top:0; left:0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      opacity: .55;
+      transition: opacity .3s;
+    }
+    .card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top left,var(--gold-glow),transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .card:hover { border-color: var(--gold-border); transform: translateY(-5px); }
+    .card:hover::before { opacity: 1; }
+    .card:hover::after  { opacity: 1; }
+
+    .card-icon {
+      width: 50px; height: 50px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 26px;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .card-title {
+      font-family: var(--font-d);
+      font-size: 22px; font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.25;
+      position: relative; z-index: 1;
+    }
+    .card-text {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.72;
+      position: relative; z-index: 1;
+    }
+
+    /* ── ENTREGA ── */
+    .entrega { background: var(--bg); }
+
+    .entrega-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media(min-width:768px){ .entrega-inner{ grid-template-columns:1fr 1fr; gap:80px; } }
+
+    .entrega-img-wrap {
+      position: relative;
+    }
+    .entrega-img-wrap img {
+      width: 100%; height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    @media(min-width:768px){ .entrega-img-wrap img{ height:480px; } }
+    .entrega-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid var(--gold-border);
+      pointer-events: none;
+    }
+    .entrega-badge {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 28px 24px;
+      background: linear-gradient(to top,rgba(7,7,9,.92) 0%,transparent 100%);
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255,194,21,.10);
+      border: 1px solid var(--gold-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .entrega-features {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .feat-check {
+      width: 22px; height: 22px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+      color: #000;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .feat-text { font-size: 15px; color: var(--text2); line-height: 1.55; }
+    .feat-text strong { color: var(--text); display: block; font-weight: 600; margin-bottom: 2px; font-size: 15px; }
+
+    /* ── NÚMEROS ── */
+    .numeros {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .num-header { text-align: center; margin-bottom: 60px; }
+    .num-header .section-title { max-width: 520px; margin: 0 auto; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+    }
+    @media(min-width:900px){ .stats-grid{ grid-template-columns:repeat(5,1fr); } }
+
+    .stat-item {
+      background: var(--bg2);
+      padding: 44px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+    .stat-item:hover { background: var(--bg3); }
+    .stat-item::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width .45s ease;
+    }
+    .stat-item:hover::after { width: 56%; }
+
+    .stat-num {
+      font-family: var(--font-n);
+      font-size: clamp(40px,6vw,64px);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -.02em;
+    }
+    .stat-label {
+      font-size: 13px; font-weight: 500;
+      color: var(--text2);
+      line-height: 1.45;
+      max-width: 130px;
+      margin: 0 auto;
+    }
+
+    /* ── TECNOLOGIA ── */
+    .tecnologia { background: var(--bg); overflow: hidden; }
+
+    .tec-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media(min-width:768px){ .tec-inner{ grid-template-columns:1fr 1fr; gap:80px; } }
+
+    .tec-img-wrap {
+      position: relative;
+      order: -1;
+    }
+    @media(min-width:768px){ .tec-img-wrap{ order:1; } }
+    .tec-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid var(--gold-border);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* video thumbnail */
+    .vid-thumb {
+      position: relative;
+      width: 100%; height: 420px;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+      background: #000;
+    }
+    .vid-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .5s ease, filter .4s ease;
+      filter: brightness(.85);
+    }
+    .vid-thumb:hover img {
+      transform: scale(1.04);
+      filter: brightness(.7);
+    }
+    .vid-play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 72px; height: 72px;
+      background: rgba(255,194,21,.92);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      z-index: 1;
+    }
+    .vid-play::after {
+      content: '';
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 11px 0 11px 20px;
+      border-color: transparent transparent transparent #000;
+      margin-left: 4px;
+    }
+    .vid-thumb:hover .vid-play {
+      transform: translate(-50%,-50%) scale(1.12);
+      background: var(--gold-bright);
+      box-shadow: 0 0 32px rgba(255,194,21,.55);
+    }
+    .vid-iframe {
+      width: 100%; height: 420px;
+      display: block; border: none;
+    }
+    .tec-glow {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle,rgba(255,194,21,.10) 0%,transparent 70%);
+      pointer-events: none;
+    }
+    .tec-text .section-body { max-width: 100%; }
+    .tec-text p + p { margin-top: 16px; }
+    .tec-text strong { color: var(--gold); font-weight: 700; }
+
+    /* ── ESPECIALISTAS ── */
+    .especialistas {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .esp-inner {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    @media(min-width:768px){ .esp-inner{ max-width: 920px; } }
+
+    .esp-img-wrap {
+      margin-bottom: 40px;
+    }
+    .esp-img-wrap img {
+      width: 70%; height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    @media(max-width:767px){ .esp-img-wrap img{ width: 100%; } }
+
+    .esp-num-bg {
+      font-family: var(--font-n);
+      font-size: clamp(96px, 18vw, 180px);
+      font-weight: 800;
+      color: var(--gold);
+      opacity: .07;
+      line-height: 1;
+      letter-spacing: -.04em;
+      pointer-events: none;
+      margin-bottom: -44px;
+      display: block;
+    }
+
+    .esp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 36px;
+    }
+    .esp-tag-break { width: 100%; height: 0; display: block; }
+
+    .esp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      letter-spacing: .03em;
+      transition: border-color .25s, color .25s, background .25s;
+    }
+    .esp-tag:hover {
+      border-color: var(--gold-border);
+      color: var(--text);
+      background: var(--card2);
+    }
+    .esp-tag::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .esp-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      margin-top: 48px;
+    }
+    @media(max-width:480px){ .esp-metrics{ grid-template-columns:1fr 1fr; } }
+    .esp-metric {
+      background: var(--bg2);
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .esp-metric-num {
+      font-family: var(--font-n);
+      font-size: 36px; font-weight: 800;
+      color: var(--gold); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .esp-stat-label, .esp-metric-label {
+      font-size: 12px; font-weight: 500;
+      color: var(--text2); line-height: 1.4;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section { background: var(--bg); position: relative; overflow: hidden; }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle,rgba(255,194,21,.045) 0%,transparent 68%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .cta-inner .section-title { max-width: 700px; margin: 0 auto 14px; }
+    .cta-inner .section-body  { text-align: center; margin: 0 auto 40px; max-width: 860px; white-space: nowrap; }
+    @media(max-width:1023px)  { .cta-inner .section-body { white-space: normal; max-width: 100%; } }
+
+    .gold-divider {
+      width: 56px; height: 2px;
+      background: var(--gold);
+      margin: 14px auto 34px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+    .footer-top {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 24px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+    .footer-logo { height: 40px; opacity: .75; }
+    .footer-tagline {
+      font-family: var(--font-d);
+      font-size: 17px; font-style: italic;
+      color: var(--text2); text-align: center;
+    }
+    .footer-tagline strong { color: var(--gold); font-style: normal; }
+    .footer-links {
+      display: flex; flex-wrap: wrap;
+      gap: 8px 20px; justify-content: center;
+      align-items: center;
+    }
+    .footer-links a {
+      font-size: 13px; color: var(--text2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links span { color: var(--border); }
+    .footer-disclaimer {
+      font-size: 11px; color: var(--text3);
+      line-height: 1.75; text-align: center;
+      max-width: 840px; margin: 0 auto 32px;
+    }
+    .footer-copy { text-align: center; font-size: 13px; color: var(--text3); }
+
+    /* ── MODAL ── */
+    .overlay {
+      position: fixed; inset: 0; z-index: 900;
+      background: rgba(4,4,6,.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--bg3);
+      border: 1px solid var(--gold-border);
+      width: 100%; max-width: 520px;
+      max-height: 92svh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(22px) scale(.97);
+      transition: transform .38s cubic-bezier(.34,1.56,.64,1);
+    }
+    .overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .m-progress { height: 3px; background: var(--border); }
+    .m-bar {
+      height: 100%;
+      background: var(--gold);
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    .m-head {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 22px 26px 0;
+    }
+    .m-step-label {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .m-close {
+      width: 30px; height: 30px;
+      background: var(--border); border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text2); font-size: 16px;
+      transition: background .2s, color .2s;
+    }
+    .m-close:hover { background: var(--gold-glow); color: var(--gold); }
+
+    .m-body { padding: 26px 26px 34px; }
+
+    .m-step { display: none; }
+    .m-step.active { display: block; }
+
+    .m-question {
+      font-family: var(--font-d);
+      font-size: 22px; font-weight: 600;
+      color: var(--text); margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .m-hint {
+      font-size: 14px; color: var(--text2);
+      margin-bottom: 26px; line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text2); margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%; padding: 14px 17px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-b);
+      font-size: 16px;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-input:focus { border-color: var(--gold-border); background: var(--card2); }
+    .form-input::placeholder { color: var(--text3); }
+    .form-input.err { border-color: rgba(255,80,80,.6); animation: shake .35s ease; }
+    @keyframes shake{
+      0%,100%{ transform:translateX(0); }
+      20%,60%{ transform:translateX(-5px); }
+      40%,80%{ transform:translateX(5px); }
+    }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      padding: 15px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 15px; color: var(--text2);
+      transition: all .2s;
+      text-align: left;
+      font-family: var(--font-b);
+      display: flex; align-items: center; gap: 14px;
+      line-height: 1.45;
+    }
+    .opt-radio {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--text3);
+      border-radius: 50%; flex-shrink: 0;
+      transition: all .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .opt:hover { border-color: var(--gold-border); background: var(--card2); color: var(--text); }
+    .opt:hover .opt-radio { border-color: var(--gold); }
+    .opt.selected { border-color: var(--gold); background: rgba(255,194,21,.06); color: var(--text); }
+    .opt.selected .opt-radio {
+      background: var(--gold); border-color: var(--gold);
+    }
+    .opt.selected .opt-radio::after {
+      content: '';
+      width: 6px; height: 6px;
+      background: #000; border-radius: 50%;
+    }
+
+    .m-foot {
+      display: flex; gap: 12px;
+      margin-top: 26px;
+    }
+    .btn-back {
+      padding: 13px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-family: var(--font-b); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all .2s;
+      white-space: nowrap;
+    }
+    .btn-back:hover { border-color: var(--text3); color: var(--text); }
+    .btn-next {
+      flex: 1; padding: 13px 20px;
+      background: var(--gold); border: none;
+      color: #000; font-family: var(--font-b);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-next:hover { background: var(--gold-bright); }
+    .btn-next:disabled { opacity: .38; cursor: not-allowed; }
+
+    /* success */
+    .m-success {
+      display: none; text-align: center;
+      padding: 52px 28px 48px;
+    }
+    .m-success.active { display: block; }
+    .success-ring {
+      width: 68px; height: 68px;
+      background: var(--gold-glow);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin: 0 auto 24px;
+    }
+    .success-title {
+      font-family: var(--font-d);
+      font-size: 26px; font-weight: 700;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .success-sub {
+      font-size: 15px; color: var(--text2); line-height: 1.65;
+      max-width: 360px; margin: 0 auto;
+    }
+
+    /* ── CTA BUTTON LARGE VARIANT ── */
+    .btn-gold-lg { font-size: 15px; padding: 20px 50px; }
+
+    /* ══════════════════════════════════════
+       MOBILE FIXES — ≤ 767px e ≤ 480px
+    ══════════════════════════════════════ */
+
+    @media(max-width:767px) {
+      /* Container */
+      .container { padding: 0 20px; }
+
+      /* Sections */
+      .section    { padding: 64px 0; }
+      .section-sm { padding: 48px 0; }
+
+      /* Header */
+      .header { padding: 16px 0; }
+
+      /* Botões — width total no mobile */
+      .btn-gold {
+        width: 100%;
+        justify-content: center;
+        padding: 16px 24px;
+        font-size: 13px;
+      }
+      .btn-gold-lg { padding: 16px 24px; font-size: 13px; }
+
+      /* Hero */
+      .hero-sub { max-width: 100%; }
+
+      /* Ticker */
+      .ticker-item { padding: 0 28px; font-size: 12px; }
+      .ticker-item strong { font-size: 14px; }
+
+      /* Cards */
+      .card { padding: 28px 22px; }
+      .card-title { font-size: 19px; }
+
+      /* Entrega */
+      .entrega-inner { gap: 44px; }
+      .entrega-img-wrap img { height: 280px; }
+
+      /* Stats */
+      .stat-item { padding: 32px 16px; }
+      .stat-label { font-size: 12px; max-width: 100%; }
+
+      /* Tecnologia */
+      .tec-inner { gap: 44px; }
+      .vid-thumb, .vid-iframe { height: 240px; }
+
+      /* Especialistas */
+      .esp-metrics { grid-template-columns: 1fr 1fr; }
+      .esp-metric  { padding: 20px 12px; }
+      .esp-tag     { padding: 8px 14px; font-size: 12px; }
+
+      /* CTA */
+      .cta-inner .section-body { max-width: 100%; }
+
+      /* Footer */
+      .footer { padding: 48px 0 32px; }
+      .footer-tagline { font-size: 15px; }
+      .footer-links { flex-direction: column; align-items: center; gap: 10px; }
+      .footer-links span { display: none; }
+
+      /* Modal */
+      .modal  { max-height: 96svh; }
+      .m-body { padding: 20px 20px 28px; }
+      .m-question { font-size: 19px; }
+      .opt { padding: 13px 14px; font-size: 14px; }
+      .m-success { padding: 36px 20px 32px; }
+    }
+
+    @media(max-width:480px) {
+      /* Container ainda mais apertado */
+      .container { padding: 0 16px; }
+
+      /* Sections */
+      .section    { padding: 56px 0; }
+      .section-sm { padding: 40px 0; }
+
+      /* Botões */
+      .btn-gold { font-size: 12px; letter-spacing: .06em; }
+
+      /* Entrega */
+      .entrega-img-wrap img { height: 220px; }
+
+      /* Stats — 1 coluna */
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-num   { font-size: 40px; }
+
+      /* Video */
+      .vid-thumb, .vid-iframe { height: 200px; }
+
+      /* Modal foot buttons */
+      .btn-back { padding: 13px 16px; font-size: 13px; }
+      .btn-next { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ HEADER ══════ -->
+  <header class="header" id="hdr">
+    <div class="container">
+      <div class="header-inner">
+        <img src="bgs/logo assessoria ml.svg" alt="Assessoria Mundo Leilão" class="logo">
+        <button class="btn-vip" onclick="openModal()">
+          Quero mais detalhes <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════ HERO ══════ -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Assessoria Premium</p>
+        <h1>Tenha os maiores <em>especialistas em&nbsp;leilões</em> ao lado do seu&nbsp;investimento</h1>
+        <p class="hero-sub">Transforme sua busca por patrimônio em um negócio de lucro real e seguro.</p>
+        <button class="btn-gold" onclick="openModal()">
+          Quero mais detalhes da assessoria
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span class="scroll-hint-text">Conheça</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════ TICKER ══════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- set A -->
+      <div class="ticker-item"><strong>+2.000</strong> Leilões analisados por mês<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>20</strong> Especialistas dedicados<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>100%</strong> Segurança jurídica<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>51%</strong> Economia média para clientes<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>+34.485</strong> Leilões por mês no BuscaAii<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>1 ano</strong> de suporte estratégico<span class="ticker-sep"></span></div>
+      <!-- set B (clone para loop contínuo) -->
+      <div class="ticker-item"><strong>+2.000</strong> Leilões analisados por mês<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>20</strong> Especialistas dedicados<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>100%</strong> Segurança jurídica<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>51%</strong> Economia média para clientes<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>+34.485</strong> Leilões por mês no BuscaAii<span class="ticker-sep"></span></div>
+      <div class="ticker-item"><strong>1 ano</strong> de suporte estratégico<span class="ticker-sep"></span></div>
+    </div>
+  </div>
+
+  <!-- ══════ PARA QUEM É ══════ -->
+  <section class="para-quem section">
+    <div class="container">
+      <div class="pq-header reveal">
+        <p class="label center">Exclusividade</p>
+        <h2 class="section-title">Para quem é a Assessoria<br>Premium Mundo Leilão?</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal d1">
+          <div class="card-icon">📈</div>
+          <h3 class="card-title">Investidores que buscam escala</h3>
+          <p class="card-text">Para quem já entende o valor do mercado imobiliário, mas quer a expertise técnica para arrematar com margens acima da média.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="card-icon">⚖️</div>
+          <h3 class="card-title">Quem busca segurança jurídica total</h3>
+          <p class="card-text">Para quem não quer correr riscos e deseja o suporte de quem domina as minúcias dos editais e processos judiciais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ NOSSA ENTREGA ══════ -->
+  <section class="entrega section">
+    <div class="container">
+      <div class="entrega-inner">
+        <div class="entrega-img-wrap reveal">
+          <img src="bgs/imagem-dobra-2.jpg" alt="Assessoria Premium Mundo Leilão" loading="lazy">
+          <div class="entrega-badge">
+            <span class="badge-pill">✦ Assessoria Premium</span>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <p class="label">Nossa Entrega</p>
+          <h2 class="section-title">Inteligência, Estratégia e Arrematação</h2>
+          <p class="section-body">1 ano de oportunidades filtradas e suporte estratégico para o seu capital. Tenha acesso a 12 meses de curadoria exclusiva, análise de viabilidade profunda e acompanhamento jurídico ponta a ponta. Não apenas encontramos o leilão; entregamos a estratégia para vencer.</p>
+          <div class="entrega-features">
+            <div class="feat-item">
+              <div class="feat-check">✓</div>
+              <div class="feat-text">
+                <strong>12 meses de curadoria exclusiva</strong>
+                Oportunidades filtradas e analisadas para o seu perfil de investimento.
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-check">✓</div>
+              <div class="feat-text">
+                <strong>Análise de viabilidade profunda</strong>
+                Cada ativo avaliado com critérios técnicos e de mercado rigorosos.
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-check">✓</div>
+              <div class="feat-text">
+                <strong>Acompanhamento jurídico ponta a ponta</strong>
+                Suporte completo desde o edital até a desocupação do imóvel.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ NÚMEROS ══════ -->
+  <section class="numeros section-sm">
+    <div class="container">
+      <div class="num-header reveal">
+        <p class="label center">Resultados Reais</p>
+        <h2 class="section-title">Números que provam o resultado</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item reveal d1">
+          <div class="stat-num" data-target="2000" data-prefix="+">+2000</div>
+          <div class="stat-label">Leilões analisados criteriosamente por mês</div>
+        </div>
+        <div class="stat-item reveal d2">
+          <div class="stat-num" data-target="34485" data-prefix="+">+34485</div>
+          <div class="stat-label">Leilões por mês no BuscaAii</div>
+        </div>
+        <div class="stat-item reveal d3">
+          <div class="stat-num" data-target="51" data-suffix="%">51%</div>
+          <div class="stat-label">De economia média gerada para nossos clientes</div>
+        </div>
+        <div class="stat-item reveal d4">
+          <div class="stat-num" data-target="20">20</div>
+          <div class="stat-label">Especialistas prontos para atuar no seu caso</div>
+        </div>
+        <div class="stat-item reveal d5">
+          <div class="stat-num" data-target="100" data-suffix="%">100%</div>
+          <div class="stat-label">De foco em segurança jurídica e desocupação ágil</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ TECNOLOGIA ══════ -->
+  <section class="tecnologia section">
+    <div class="container">
+      <div class="tec-inner">
+        <div class="tec-text reveal">
+          <p class="label">Inovação</p>
+          <h2 class="section-title">O Encontro da Tecnologia com&nbsp;a&nbsp;Experiência</h2>
+          <p class="section-body">Assim como grandes parcerias revolucionam mercados, a Mundo Leilão une análise de dados avançada com a experiência prática de quem está no chão da praça todos os dias.</p>
+          <p class="section-body">Agora, essa união vai além. Com o <strong>BUSCAAII</strong>, o único software do Brasil que concentra todos os leilões em um só lugar, você deixa de depender de múltiplas fontes e passa a ter uma visão completa do mercado na palma da sua mão, com agilidade, clareza e precisão.</p>
+          <p class="section-body">Não é apenas tecnologia. É tecnologia guiada por quem vive o leilão na prática. Nossa missão é simples: eliminar a complexidade e entregar apenas o que importa, as melhores oportunidades, com inteligência e previsibilidade.</p>
+        </div>
+        <div class="tec-img-wrap reveal d2" id="videoWrap">
+          <div class="tec-glow"></div>
+          <div class="vid-thumb" onclick="loadVideo()" id="vidThumb" role="button" aria-label="Reproduzir vídeo">
+            <img src="https://img.youtube.com/vi/hlgWtILTxB0/maxresdefault.jpg" alt="Tecnologia BuscaAii — assista ao vídeo">
+            <div class="vid-play"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ ESPECIALISTAS ══════ -->
+  <section class="especialistas section">
+    <div class="container">
+      <div class="esp-inner reveal">
+        <div class="esp-img-wrap">
+          <img src="bgs/ESPECIALISTAS OTM.png" alt="Time de Especialistas Mundo Leilão" loading="lazy">
+        </div>
+        <p class="label center">Time de Elite</p>
+        <h2 class="section-title">20 especialistas dedicados ao seu&nbsp;investimento</h2>
+        <p class="section-body" style="max-width:600px;margin:0 auto">Cada especialista passou por um rigoroso processo de seleção. São profissionais com anos de experiência em leilões judiciais, extrajudiciais, análise de editais e processos de desocupação.</p>
+        <div class="esp-tags">
+          <span class="esp-tag">Leilões Judiciais</span>
+          <span class="esp-tag">Leilões Extrajudiciais</span>
+          <span class="esp-tag">Análise de Editais</span>
+          <span class="esp-tag">Segurança Jurídica</span>
+          <span class="esp-tag-break"></span>
+          <span class="esp-tag">Desocupação Ágil</span>
+          <span class="esp-tag">Análise de Viabilidade</span>
+          <span class="esp-tag">Arrematação Estratégica</span>
+          <span class="esp-tag">Curadoria de Ativos</span>
+        </div>
+        <div class="esp-metrics">
+          <div class="esp-metric">
+            <div class="esp-metric-num">20</div>
+            <div class="esp-metric-label">Especialistas ativos</div>
+          </div>
+          <div class="esp-metric">
+            <div class="esp-metric-num">+5 anos</div>
+            <div class="esp-metric-label">Experiência média do time</div>
+          </div>
+          <div class="esp-metric">
+            <div class="esp-metric-num">100%</div>
+            <div class="esp-metric-label">Foco em segurança jurídica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ CTA FINAL ══════ -->
+  <section class="cta-section section">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <p class="label center">Próximo Passo</p>
+        <div class="gold-divider"></div>
+        <h2 class="section-title">Ficou interessado em elevar o nível dos seus&nbsp;investimentos?</h2>
+        <p class="section-body">Faça parte do grupo VIP e tenha os maiores especialistas em leilões do Brasil ao seu lado.</p>
+        <button class="btn-gold btn-gold-lg" onclick="openModal()">
+          QUERO MAIS DETALHES DA ASSESSORIA
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <img src="bgs/logo assessoria ml.svg" alt="Mundo Leilão" class="footer-logo">
+        <p class="footer-tagline"><strong>Quem aprendeu o jogo do leilão</strong> já&nbsp;está&nbsp;lucrando.</p>
+        <div class="footer-links">
+          <a href="#">Política de Privacidade</a>
+          <span>|</span>
+          <a href="#">Termos de Uso</a>
+          <span>|</span>
+          <a href="#">Política de Cookies</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. Após sair do Facebook, a responsabilidade não é deles e sim do nosso site. Fazemos todos os esforços para indicar claramente e mostrar todas as provas do produto e usamos resultados reais. Não vendemos o seu e-mail ou qualquer informação para terceiros. A Política de Privacidade pode ser encontrada acima neste link. RESULTADOS INDIVIDUAIS PODEM VARIAR. Os depoimentos aqui não são utilizados como uma garantia de que você obterá os mesmos resultados. Os depoimentos são exemplos reais de clientes. As estratégias compartilhadas são práticas reais que geram resultados. Os retornos mostrados não são garantia de rendimentos futuros. Investimentos em leilões envolvem riscos e você deve considerar esses fatores antes de investir.
+      </p>
+      <p class="footer-copy">2026 Mundo Leilão © | Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ══════ MODAL ══════ -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mQuestion">
+    <div class="modal" id="modal">
+
+      <div class="m-progress">
+        <div class="m-bar" id="mBar" style="width:14.28%"></div>
+      </div>
+
+      <div class="m-head">
+        <span class="m-step-label" id="mLabel">Etapa 1 de 7</span>
+        <button class="m-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="m-body" id="mBody">
+
+        <!-- STEP 1 — Nome -->
+        <div class="m-step active" id="step1">
+          <h3 class="m-question">Como você se chama?</h3>
+          <p class="m-hint">Seu primeiro nome é suficiente.</p>
+          <div class="form-group">
+            <label class="form-label" for="fNome">Nome</label>
+            <input type="text" class="form-input" id="fNome" placeholder="Digite seu nome" autocomplete="given-name">
+          </div>
+          <div class="m-foot">
+            <button class="btn-next" onclick="nextStep(1)">Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 2 — E-mail -->
+        <div class="m-step" id="step2">
+          <h3 class="m-question">Qual o seu melhor e-mail?</h3>
+          <p class="m-hint">Você receberá informações importantes aqui.</p>
+          <div class="form-group">
+            <label class="form-label" for="fEmail">E-mail</label>
+            <input type="email" class="form-input" id="fEmail" placeholder="seu@email.com" autocomplete="email">
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(2)">← Voltar</button>
+            <button class="btn-next" onclick="nextStep(2)">Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 3 — Celular -->
+        <div class="m-step" id="step3">
+          <h3 class="m-question">E o seu celular?</h3>
+          <p class="m-hint">Somente para contato via WhatsApp.</p>
+          <div class="form-group">
+            <label class="form-label" for="fTel">Celular / WhatsApp</label>
+            <input type="tel" class="form-input" id="fTel" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(3)">← Voltar</button>
+            <button class="btn-next" onclick="nextStep(3)">Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 4 — Tempo acompanhando -->
+        <div class="m-step" id="step4">
+          <h3 class="m-question">Há quanto tempo você nos acompanha nas redes sociais?</h3>
+          <p class="m-hint">Toque em uma opção para continuar.</p>
+          <div class="options" id="opts4">
+            <button class="opt" onclick="pickOpt(4,this)"><span class="opt-radio"></span>Já acompanho há um bom tempo (há mais de 6 meses)</button>
+            <button class="opt" onclick="pickOpt(4,this)"><span class="opt-radio"></span>Comecei acompanhar recentemente (até 6 meses)</button>
+            <button class="opt" onclick="pickOpt(4,this)"><span class="opt-radio"></span>Acabei de conhecer</button>
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(4)">← Voltar</button>
+            <button class="btn-next" id="nxt4" onclick="nextStep(4)" disabled>Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 5 — Já cliente? -->
+        <div class="m-step" id="step5">
+          <h3 class="m-question">Você já é cliente ou aluno nosso de algum produto?</h3>
+          <p class="m-hint">Toque em uma opção para continuar.</p>
+          <div class="options" id="opts5">
+            <button class="opt" onclick="pickOpt(5,this)"><span class="opt-radio"></span>Sim, já comprei / sou aluno</button>
+            <button class="opt" onclick="pickOpt(5,this)"><span class="opt-radio"></span>Nunca comprei, mas já pensei em adquirir</button>
+            <button class="opt" onclick="pickOpt(5,this)"><span class="opt-radio"></span>Nunca comprei</button>
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(5)">← Voltar</button>
+            <button class="btn-next" id="nxt5" onclick="nextStep(5)" disabled>Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 6 — Cartão -->
+        <div class="m-step" id="step6">
+          <h3 class="m-question">Você costuma utilizar cartão de crédito?</h3>
+          <p class="m-hint">Toque em uma opção para continuar.</p>
+          <div class="options" id="opts6">
+            <button class="opt" onclick="pickOpt(6,this)"><span class="opt-radio"></span>Sim, utilizo cartão de crédito</button>
+            <button class="opt" onclick="pickOpt(6,this)"><span class="opt-radio"></span>Não utilizo cartão de crédito</button>
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(6)">← Voltar</button>
+            <button class="btn-next" id="nxt6" onclick="nextStep(6)" disabled>Continuar <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 7 — Renda -->
+        <div class="m-step" id="step7">
+          <h3 class="m-question">Qual a sua renda mensal atualmente?</h3>
+          <p class="m-hint">Informação sigilosa — nos ajuda a oferecer a melhor solução.</p>
+          <div class="options" id="opts7">
+            <button class="opt" onclick="pickOpt(7,this)"><span class="opt-radio"></span>Até R$ 4.000,00</button>
+            <button class="opt" onclick="pickOpt(7,this)"><span class="opt-radio"></span>De R$ 4.000,00 a R$ 7.000,00</button>
+            <button class="opt" onclick="pickOpt(7,this)"><span class="opt-radio"></span>De R$ 7.000,00 a R$ 10.000,00</button>
+            <button class="opt" onclick="pickOpt(7,this)"><span class="opt-radio"></span>Acima de R$ 10.000,00</button>
+          </div>
+          <div class="m-foot">
+            <button class="btn-back" onclick="prevStep(7)">← Voltar</button>
+            <button class="btn-next" id="nxt7" onclick="submitForm()" disabled>Enviar ✓</button>
+          </div>
+        </div>
+
+      </div><!-- /m-body -->
+
+      <!-- SUCCESS -->
+      <div class="m-success" id="mSuccess">
+        <div class="success-ring">✓</div>
+        <h3 class="success-title">Solicitação recebida!</h3>
+        <p class="success-sub">Em breve nossa equipe entrará em contato com você pelo WhatsApp. Prepare-se para dar o próximo passo nos seus investimentos.</p>
+      </div>
+
+    </div><!-- /modal -->
+  </div><!-- /overlay -->
+
+  <script>
+    // ── HEADER ──
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', scrollY > 50);
+    }, { passive: true });
+
+    // ── REVEAL ──
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ── COUNTER ANIMATION ──
+    function animateNum(el) {
+      const target = parseInt(el.dataset.target);
+      const pre  = el.dataset.prefix  || '';
+      const suf  = el.dataset.suffix  || '';
+      const dur  = 1600;
+      const t0   = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        const v = Math.floor(e * target);
+        el.textContent = pre + v.toLocaleString('pt-BR') + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+    const numObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateNum(e.target);
+          numObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('.stat-num[data-target]').forEach(el => numObs.observe(el));
+
+    // ── MODAL ──
+    let cur = 1;
+    const TOTAL = 7;
+    const fd = {};
+
+    function openModal() {
+      document.getElementById('overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      goStep(1);
+    }
+    function closeModal() {
+      document.getElementById('overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    function goStep(n) {
+      cur = n;
+      document.querySelectorAll('.m-step').forEach(el => el.classList.remove('active'));
+      document.getElementById('mSuccess').classList.remove('active');
+      document.getElementById('mBody').style.display = '';
+      const el = document.getElementById('step' + n);
+      if (el) { el.classList.add('active'); }
+      document.getElementById('mBar').style.width = (n / TOTAL * 100) + '%';
+      document.getElementById('mLabel').textContent = 'Etapa ' + n + ' de ' + TOTAL;
+      setTimeout(() => {
+        const inp = el && el.querySelector('input');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    function nextStep(from) {
+      if (from === 1) {
+        const v = document.getElementById('fNome').value.trim();
+        if (!v) { shake('fNome'); return; }
+        fd.nome = v;
+      } else if (from === 2) {
+        const v = document.getElementById('fEmail').value.trim();
+        if (!v || !v.includes('@')) { shake('fEmail'); return; }
+        fd.email = v;
+      } else if (from === 3) {
+        const v = document.getElementById('fTel').value.trim();
+        if (!v || v.replace(/\D/g,'').length < 10) { shake('fTel'); return; }
+        fd.tel = v;
+      }
+      if (from < TOTAL) goStep(from + 1);
+    }
+
+    function prevStep(from) {
+      if (from > 1) goStep(from - 1);
+    }
+
+    function pickOpt(step, btn) {
+      document.querySelectorAll('#opts' + step + ' .opt').forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      fd['q' + step] = btn.textContent.trim();
+      const nxt = document.getElementById('nxt' + step);
+      if (nxt) nxt.disabled = false;
+      // auto-advance
+      if (step < TOTAL) {
+        setTimeout(() => { if (cur === step) goStep(step + 1); }, 280);
+      }
+    }
+
+    function submitForm() {
+      console.log('Dados do formulário:', fd);
+      document.getElementById('mBody').style.display = 'none';
+      document.getElementById('mBar').style.width = '100%';
+      document.getElementById('mLabel').textContent = 'Concluído!';
+      document.getElementById('mSuccess').classList.add('active');
+    }
+
+    function shake(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('err');
+      void el.offsetWidth;
+      el.classList.add('err');
+      el.focus();
+      setTimeout(() => el.classList.remove('err'), 600);
+    }
+
+    // ── VIDEO LAZY LOAD ──
+    function loadVideo() {
+      const wrap = document.getElementById('videoWrap');
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/hlgWtILTxB0?autoplay=1&rel=0&modestbranding=1';
+      iframe.className = 'vid-iframe';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.title = 'Tecnologia BuscaAii — Mundo Leilão';
+      document.getElementById('vidThumb').replaceWith(iframe);
+    }
+
+    // Phone mask
+    document.getElementById('fTel').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'').slice(0,11);
+      if (v.length > 6)      v = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+      else if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+      else if (v.length > 0) v = '(' + v;
+      this.value = v;
+    });
+
+    // Enter key for text inputs
+    document.querySelectorAll('.form-input').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const step = parseInt(inp.closest('.m-step').id.replace('step',''));
+          nextStep(step);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

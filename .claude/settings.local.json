@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "WebFetch(domain:mundoleilao.com)",
+      "Bash(open:*)"
+    ]
+  }
+}
